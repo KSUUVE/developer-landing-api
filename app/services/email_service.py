@@ -19,8 +19,6 @@ class EmailService:
         request_id: str,
     ) -> None:
         if not self.settings.email_configured:
-            if self.settings.app_env == "production":
-                raise EmailDeliveryError("email delivery is not configured")
             return
         try:
             await asyncio.to_thread(self._send_sync, contact, analysis, request_id)
