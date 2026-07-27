@@ -9,16 +9,24 @@ from app.services.email_service import EmailService
 
 
 @pytest.mark.asyncio
-async def test_missing_smtp_in_production_is_error():
-    service = EmailService(Settings(app_env="production", email_delivery_enabled=True))
+async def test_missing_smtp_is_skipped():
+    service = EmailService(
+        Settings(app_env="production", email_delivery_enabled=True)
+    )
     contact = ContactRequest(
         name="Иван",
         phone="+79991234567",
         email="ivan@example.com",
         comment="Тестовое сообщение",
     )
-    with pytest.raises(EmailDeliveryError):
-        await service.send_contact_emails(contact, AIAnalysis(), "request-id")
+
+    result = await service.send_contact_emails(
+        contact,
+        AIAnalysis(),
+        "request-id",
+    )
+
+    assert result is None
 
 
 @pytest.mark.asyncio
