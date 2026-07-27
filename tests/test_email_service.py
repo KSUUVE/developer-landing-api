@@ -10,9 +10,7 @@ from app.services.email_service import EmailService
 
 @pytest.mark.asyncio
 async def test_missing_smtp_is_skipped():
-    service = EmailService(
-        Settings(app_env="production", email_delivery_enabled=True)
-    )
+    service = EmailService(Settings(app_env="production", email_delivery_enabled=True))
     contact = ContactRequest(
         name="Иван",
         phone="+79991234567",
