@@ -1,0 +1,8 @@
+{
+  "total_requests": 0,
+  "successful_requests": 0,
+  "failed_requests": 0,
+  "ai_fallbacks": 0,
+  "rate_limit_rejections": 0,
+  "categories": {}
+}
